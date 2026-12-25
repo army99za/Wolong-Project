@@ -1,0 +1,18 @@
+name: wolong_mobile
+publish_to: none
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  widgetbook: ^3.14.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/cases.json
+    - assets/tokens.json
+  fonts:
+    - family: Kanit
+      fonts:
+        - asset: assets/kanit-thai-400-normal.woff
+        - asset: assets/kanit-latin-400-normal.woff

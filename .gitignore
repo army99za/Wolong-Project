@@ -1,0 +1,15 @@
+.tools/
+node_modules/
+dist/
+build/
+.dart_tool/
+.flutter-plugins*
+.env*
+*.log
+.idea/
+*.iml
+.metadata
+coverage/
+
+mobile/assets/
+Wolong-Preview.zip

@@ -1,0 +1,61 @@
+{
+  "company": "DEMO",
+  "workDate": "2026-08-10",
+  "timeZone": "Asia/Bangkok",
+  "rows": [
+    {
+      "id": "A",
+      "employee": "E01",
+      "state": "complete",
+      "eligible": true,
+      "planned": [
+        "2026-08-10T22:00:00+07:00",
+        "2026-08-11T06:00:00+07:00"
+      ],
+      "actual": [
+        "2026-08-10T22:00:00+07:00",
+        "2026-08-11T06:00:00+07:00"
+      ]
+    },
+    {
+      "id": "B",
+      "employee": "E02",
+      "state": "missingOut",
+      "eligible": false,
+      "planned": [
+        "2026-08-10T22:00:00+07:00",
+        "2026-08-11T06:00:00+07:00"
+      ],
+      "actual": [
+        "2026-08-10T22:00:00+07:00",
+        null
+      ]
+    },
+    {
+      "id": "C",
+      "employee": "E03",
+      "state": "dayOff",
+      "eligible": false
+    },
+    {
+      "id": "D",
+      "employee": "E04",
+      "state": "loading",
+      "eligible": false
+    },
+    {
+      "id": "E",
+      "employee": "E05",
+      "state": "absent",
+      "eligible": false,
+      "planned": [
+        "2026-08-10T22:00:00+07:00",
+        "2026-08-11T06:00:00+07:00"
+      ],
+      "actual": [
+        null,
+        null
+      ]
+    }
+  ]
+}
