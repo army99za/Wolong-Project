@@ -82,8 +82,18 @@ class _GalleryState extends State<Gallery> {
             fontFamily: 'Kanit',
             brightness: dark ? Brightness.dark : Brightness.light,
             colorScheme: dark
-                ? ColorScheme.fromSeed(
-                    seedColor: token('darkNavy'), brightness: Brightness.dark)
+                ? ColorScheme.dark(
+                    primary: token('amber'),
+                    onPrimary: token('darkSidebar'),
+                    secondary: token('amber'),
+                    onSecondary: token('darkSidebar'),
+                    surface: token('darkCanvas'),
+                    surfaceContainer: token('darkSurface'),
+                    surfaceContainerHigh: token('darkSurface'),
+                    surfaceContainerHighest: token('darkSelected'),
+                    outlineVariant: token('darkBorder'),
+                    onSurfaceVariant: token('darkMuted'),
+                    onSurface: token('white'))
                 : ColorScheme.fromSeed(seedColor: token('navy')).copyWith(
                     primary: token('navy'),
                     onPrimary: token('white'),
@@ -94,7 +104,7 @@ class _GalleryState extends State<Gallery> {
             filledButtonTheme: FilledButtonThemeData(
                 style: FilledButton.styleFrom(
                     backgroundColor: token('amber'),
-                    foregroundColor: token(dark ? 'darkNavy' : 'navy'),
+                    foregroundColor: token(dark ? 'darkSidebar' : 'navy'),
                     shape: const RoundedRectangleBorder()))),
         child: Scaffold(
             body: Center(

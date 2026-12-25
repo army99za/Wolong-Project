@@ -21,7 +21,11 @@ try {
   assert.equal(await background(".primary:visible"), "rgb(255, 182, 29)");
   assert.equal(await background(".wl"), "rgb(255, 255, 255)");
   await btn("Theme").click();
-  assert.equal(await background("aside"), "rgb(15, 39, 71)");
+  assert.equal(await background("aside"), "rgb(24, 24, 24)");
+  assert.equal(await background(".wl"), "rgb(34, 34, 34)");
+  assert.equal(await background(".panel"), "rgb(45, 45, 45)");
+  assert.equal(await background(".primary:visible"), "rgb(255, 182, 29)");
+  await p.screenshot({ path: ".tools/dark.png", fullPage: true });
   await btn("Theme").click();
   await btn("EN").click();
   const search = p.getByRole("searchbox");

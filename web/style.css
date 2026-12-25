@@ -25,16 +25,16 @@ body {
     sans-serif;
 }
 .night {
-  --sidebar: var(--darkNavy);
-  --on-sidebar: #e4ecfa;
-  --selected: #233f60;
-  --on-action: #132642;
-  --check: var(--blue);
-  --bg: #08182c;
-  --card: #142c45;
-  --fg: white;
-  --line: #34506a;
-  --muted: #bbccdd;
+  --sidebar: var(--darkSidebar);
+  --on-sidebar: var(--white);
+  --selected: var(--darkSelected);
+  --on-action: var(--darkSidebar);
+  --check: var(--amber);
+  --bg: var(--darkCanvas);
+  --card: var(--darkSurface);
+  --fg: var(--white);
+  --line: var(--darkBorder);
+  --muted: var(--darkMuted);
   color-scheme: dark;
 }
 .wl svg {
@@ -107,6 +107,17 @@ body {
   display: block;
   margin: 9px 12px;
   color: #9cb3ce;
+}
+.wl.night small,
+.wl.night h4 {
+  color: var(--muted);
+}
+.wl.night dialog::backdrop {
+  background: #0008;
+}
+.wl.night button:not(.primary):hover,
+.wl.night a:hover {
+  background: var(--selected);
 }
 .wl h4 {
   margin-top: 38px;
