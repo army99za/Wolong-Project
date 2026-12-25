@@ -1,4 +1,4 @@
-# Wolong · Team Library 0.1
+# Wolong · Team Library 0.2
 
 โหมดสว่างใช้ #111827 สำหรับ Sidebar และข้อความหลัก #FFB61D สำหรับปุ่มหลักและจุดเน้น และ #FFFFFF สำหรับพื้นหน้าจอและพื้นที่เนื้อหา สีสถานะแยกตามความหมาย
 
@@ -23,12 +23,27 @@ npm run preview -- --host 127.0.0.1 --port 4180 --strictPort
 
 build สร้าง dist ใหม่รวมเว็บ React และ Storybook แล้ว mobile คัดลอก tokens, Kanit และ fixture ไปสร้าง Widgetbook ที่ dist/widgetbook จึงต้องทำตามลำดับ หากแก้เฉพาะเว็บใช้ npm run dev และ npm run storybook แยก terminal ส่วนลิงก์ Widgetbook ใช้บนชุด build รวม
 
-- [Storybook](http://127.0.0.1:4180/storybook/) มี Attendance, Employee picker, Leave approval, Form controls และ Colors & type ปรับ english, dark และ readonly ใน Controls
-- [Widgetbook](http://127.0.0.1:4180/widgetbook/#/?path=wolong-hr%2Fattendance) มีตัวอย่าง Flutter สี่รายการ ใช้ปุ่มภาษา ธีม ล็อก และรีเซ็ตเหนือการ์ด
+- [Storybook](http://127.0.0.1:4180/storybook/) มีตัวอย่างหน้าจอ 10 รายการและตัวอย่างส่วนควบคุม 4 รายการ ปรับ english, dark และ readonly ใน Playground
+- [Widgetbook](http://127.0.0.1:4180/widgetbook/#/?path=wolong-hr%2Fattendance) มีตัวอย่าง Flutter ห้ารายการ ใช้ปุ่มภาษา ธีม ล็อก และรีเซ็ตเหนือการ์ด
 - [ข้อมูลร่วม](docs/attendance-review.example.json) และ [สีและระยะ](design/tokens.json) แก้ที่ต้นทางแล้ว build ทั้งสองฝั่ง
 - [React](web/Library.tsx) และ [Flutter](mobile/lib/main.dart) เป็นตัวอย่างอ้างอิง ใช้ Vite เพื่อให้เปิดแยกจากแอป Next.js ได้ ยังไม่ได้เผยแพร่แพ็กเกจ UI สำหรับ production
 
 ## ตรวจรับ
+
+| หน้าที่เปิดได้เมื่อรันเครื่องตัวเอง | กรณีทดลอง |
+|---|---|
+| [Design guide](http://127.0.0.1:4180/#design-guide) และ [Icons](http://127.0.0.1:4180/#icons) | เปรียบเทียบตัวอักษรและระยะ ค้นหาไอคอนเพื่อดูโค้ดนำเข้า |
+| [My Workspace](http://127.0.0.1:4180/#my-workspace) | กดหัวตารางเพื่อสลับลำดับ กรองแผนก เปลี่ยนจำนวนแถว คลิก E01 พิมพ์หมายเหตุแล้วกด Escape ตรวจคำเตือน บันทึกและเปลี่ยนเป็น DEMO B เพื่อดู E01 อีกคน หมายเหตุอยู่ในหน่วยความจำของหน้าตัวอย่างเท่านั้น |
+| [Shift editor](http://127.0.0.1:4180/#shift-editor) | ทดลอง 22:00–06:00 และเอาเครื่องหมายวันถัดไปออก เปรียบเทียบกับ Widgetbook ตัวอย่างกำหนดขอบเขต 0 < ระยะเวลา ≤ 24 ชั่วโมงก่อนหักพัก รอ HR ยืนยันกฎจริง |
+| [Payroll review](http://127.0.0.1:4180/#payroll-review) | ปรับชั่วโมงเป็น 82 ยอดต้องเพิ่ม 200 สลับผู้ตรวจแล้วอนุมัติและปิดงวด อีกกรณีให้อนุมัติก่อนเปลี่ยนชั่วโมง สถานะต้องย้อนกลับไปรอตรวจ |
+
+ตัวอย่างการแยกบริษัทและบทบาทจำลองเฉพาะหน้าเว็บ การตรวจสิทธิ์จริงต้องอยู่ฝั่งบริการ ดู [แบบสถาปัตยกรรม](docs/stage05-architecture.md) และ [ERD](docs/stage06-data.md) ก่อนออกแบบ API
+
+### ส่งต่องาน
+
+ใช้ Button, Field และ Grid จาก web/ui.tsx ภายใต้ตัวครอบ .wl ที่กำหนดตัวแปรสีและระยะตาม Library.tsx ทุกแถวต้องมี id คงที่ กำหนด value สำหรับเรียงข้อมูลแยกจาก render สำหรับแสดงผล ตัวอย่าง Grid นี้เรียงและแบ่งหน้าฝั่งไคลเอนต์สำหรับชุดข้อมูลจำลองขนาดเล็ก ข้อมูลจริงต้องตัดสิทธิ์บนเซิร์ฟเวอร์ก่อนแบ่งหน้า
+
+ให้ Designer ตรวจภาษาและธีม Dev ตรวจสถานะ Disabled / Busy / Error และ QA ตรวจ Tab, Enter, Escape, การซูม และข้อมูลข้ามบริษัท ก่อนรวม PR แนบภาพกรณีที่เปลี่ยนและผลทดสอบ ถ้าปรับ token ให้ build ทั้งสองฝั่ง ตรวจอุปกรณ์จริงเพิ่มเติมก่อนนำเข้าผลิตภัณฑ์
 
 เปิดเว็บตามคำสั่งข้างต้น แล้วใช้ Chrome และ `node scripts/smoke.js` จาก terminal ที่สอง ทดสอบกรอง E02 ให้ยอดยืนยันเป็นศูนย์ ปิดการแก้ไขในโหมดอ่านอย่างเดียว ยืนยัน E01 เก็บรายการเลือกนอกตัวกรอง ปิดปุ่มปฏิเสธเมื่อไม่มีเหตุผล เปิด Storybook และบันทึกภาพ Widgetbook ใน .tools เพื่อตรวจด้วยตา
 

@@ -21,6 +21,11 @@ import t from "../design/tokens.json";
 import "@fontsource/kanit/400.css";
 import "@fontsource/kanit/500.css";
 import "./style.css";
+import { Guide, Icons, Shift, Workspace } from "./Examples";
+import { BookOpen, Shapes, Building2, Timer } from "lucide-react";
+import "./catalog.css";
+import { Payroll } from "./Payroll";
+import { FileText } from "lucide-react";
 
 const pages = [
   "Attendance",
@@ -28,14 +33,42 @@ const pages = [
   "Leave approval",
   "Form controls",
   "Colors & type",
+  "Design guide",
+  "Icons",
+  "Shift editor",
+  "My Workspace",
+  "Payroll review",
 ];
-const icons = [Clock3, Users, CalendarDays, Box, Palette];
+const icons = [
+  Clock3,
+  Users,
+  CalendarDays,
+  Box,
+  Palette,
+  BookOpen,
+  Shapes,
+  Timer,
+  Building2,
+  FileText,
+];
+const navigation = [5, 4, 6, 3, 7, 8, 0, 1, 2, 9];
+const section = (i: number) =>
+  [4, 5, 6].includes(i)
+    ? "FOUNDATIONS"
+    : [3, 7].includes(i)
+      ? "COMPONENTS"
+      : "ERP PATTERNS";
 const thai = [
   "ตรวจสอบเวลาทำงาน",
   "เลือกพนักงาน",
   "อนุมัติการลา",
   "ตัวควบคุมฟอร์ม",
   "สีและตัวอักษร",
+  "คู่มือการออกแบบ",
+  "ไอคอน",
+  "ตั้งเวลากะ",
+  "หน้างานของฉัน",
+  "ตรวจสอบงวดจ่าย",
 ];
 const labels: Record<string, string[]> = {
   complete: ["ครบคู่", "Complete"],
@@ -70,13 +103,32 @@ export function Library({
   readonly = false,
   embedded = false,
 }) {
-  const [page, setPage] = useState(start),
+  const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const readPage = () => {
+    if (embedded || typeof window === "undefined") return start;
+    const index = pages.findIndex(
+      (name) => slug(name) === location.hash.slice(1),
+    );
+    return index < 0 ? start : index;
+  };
+  const [page, setPage] = useState(readPage),
     [en, setEn] = useState(english),
     [night, setNight] = useState(dark),
     [open, setOpen] = useState(false),
     [code, setCode] = useState(false),
     [view, setView] = useState(readonly),
     [seed, reset] = useState(0);
+  React.useEffect(() => {
+    if (embedded) return;
+    const navigate = () => {
+      setPage(readPage());
+      setCode(false);
+      setOpen(false);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, [embedded, start]);
   const l = (a: string, b: string) => (en ? b : a);
   const base = import.meta.env?.DEV ? "http://localhost:6006/" : "./storybook/";
   const vars = Object.fromEntries(
@@ -107,23 +159,18 @@ export function Library({
             </svg>
             WOLONG
           </div>
-          <small>TEAM LIBRARY　/　0.1</small>
-          {pages.map((p, i) => {
+          <small>TEAM LIBRARY　/　0.2</small>
+          {navigation.map((i) => {
+            const p = pages[i];
             const Icon = icons[i];
             return (
               <React.Fragment key={p}>
-                {[0, 3, 4].includes(i) && (
-                  <h4>
-                    {i === 0
-                      ? "ERP PATTERNS"
-                      : i === 3
-                        ? "COMPONENTS"
-                        : "FOUNDATIONS"}
-                  </h4>
-                )}
+                {[5, 3, 8].includes(i) && <h4>{section(i)}</h4>}
                 <button
+                  aria-current={page === i ? "page" : undefined}
                   className={page === i ? "active" : ""}
                   onClick={() => {
+                    location.hash = slug(p);
                     setPage(i);
                     setOpen(false);
                     setCode(false);
@@ -168,13 +215,8 @@ export function Library({
         </header>
         <article>
           <div className="eyebrow">
-            WOLONG　 /　{" "}
-            {page < 3
-              ? "ERP PATTERNS"
-              : page === 3
-                ? "COMPONENTS"
-                : "FOUNDATIONS"}
-            　 /　 0{page + 1}
+            WOLONG　 /　 {section(page)}　 /　{" "}
+            {String(page + 1).padStart(2, "0")}
           </div>
           <h1>{l(thai[page], pages[page])}</h1>
           <div className="tools">
@@ -189,7 +231,7 @@ export function Library({
               Code
             </button>
             <i />
-            {page < 4 && (
+            {section(page) !== "FOUNDATIONS" && (
               <label>
                 <input
                   type="checkbox"
@@ -280,6 +322,11 @@ export function Demo({
   const verify = l("ยืนยันเวลา", "Verify"),
     approve = l("อนุมัติ", "Approve"),
     reject = l("ปฏิเสธ", "Reject");
+  if (page === 5) return <Guide en={en} />;
+  if (page === 6) return <Icons en={en} />;
+  if (page === 7) return <Shift en={en} view={view} />;
+  if (page === 8) return <Workspace en={en} view={view} />;
+  if (page === 9) return <Payroll en={en} view={view} />;
   if (page === 4)
     return (
       <>

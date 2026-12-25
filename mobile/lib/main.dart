@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:widgetbook/widgetbook.dart';
+import 'shift_editor.dart';
 
 late final Map tokens;
 late final List rows;
@@ -16,7 +17,8 @@ Future<void> main() async {
         'Attendance',
         'Employee picker',
         'Leave approval',
-        'Colors'
+        'Colors',
+        'Shift editor'
       ])
         WidgetbookUseCase(
             name: name,
@@ -37,6 +39,7 @@ class Gallery extends StatefulWidget {
 
 class _GalleryState extends State<Gallery> {
   bool en = false, dark = false, locked = false;
+  int revision = 0;
   String result = '', query = '';
   final filter = TextEditingController();
   @override
@@ -101,8 +104,12 @@ class _GalleryState extends State<Gallery> {
                     onSecondary: token('navy'),
                     surface: token('white'),
                     onSurface: token('navy')),
+            outlinedButtonTheme: OutlinedButtonThemeData(
+                style: OutlinedButton.styleFrom(
+                    shape: const RoundedRectangleBorder())),
             filledButtonTheme: FilledButtonThemeData(
                 style: FilledButton.styleFrom(
+                    minimumSize: Size(64, tokens['touchTarget'].toDouble()),
                     backgroundColor: token('amber'),
                     foregroundColor: token(dark ? 'darkSidebar' : 'navy'),
                     shape: const RoundedRectangleBorder()))),
@@ -134,6 +141,7 @@ class _GalleryState extends State<Gallery> {
                                     tooltip: 'Reset',
                                     onPressed: () => setState(() {
                                           filter.clear();
+                                          revision++;
                                           selected.clear();
                                           result = '';
                                           query = '';
@@ -144,7 +152,13 @@ class _GalleryState extends State<Gallery> {
                           Text(widget.name,
                               style: const TextStyle(fontSize: 24)),
                           const Text('DEMO · 10 Aug 2026'),
-                          if (widget.name == 'Colors')
+                          if (widget.name == 'Shift editor')
+                            ShiftEditor(
+                                key: ValueKey(revision),
+                                english: en,
+                                readOnly: locked,
+                                target: tokens['touchTarget'].toDouble())
+                          else if (widget.name == 'Colors')
                             for (final k in tokens.keys
                                 .where((k) => tokens[k] is String))
                               ListTile(
