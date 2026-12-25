@@ -284,6 +284,36 @@ body {
   background: #e7efff;
   color: var(--blue);
 }
+.wl.night input::placeholder {
+  color: var(--darkMuted);
+  opacity: 1;
+}
+.wl.night .badge {
+  background: #414141;
+  color: #ededed;
+}
+.wl.night .complete,
+.wl.night .verified {
+  background: #193e32;
+  color: #90ebc4;
+}
+.wl.night .missingOut {
+  background: #493819;
+  color: #ffda85;
+}
+.wl.night .absent {
+  background: #50262a;
+  color: #ffb1b6;
+}
+.wl.night .loading {
+  background: #383838;
+  color: #dadada;
+  border: 1px dashed #999;
+}
+.wl.night :focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
 .wl footer {
   font-size: 13px;
   margin-top: 18px;
