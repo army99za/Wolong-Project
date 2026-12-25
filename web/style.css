@@ -6,9 +6,14 @@ body {
   box-sizing: border-box;
 }
 .wl {
-  --bg: var(--paper);
-  --fg: var(--ink);
-  --card: white;
+  --bg: var(--white);
+  --fg: var(--navy);
+  --card: var(--white);
+  --sidebar: var(--navy);
+  --on-sidebar: var(--white);
+  --selected: #27303f;
+  --on-action: var(--navy);
+  --check: var(--navy);
   --line: #dce3ec;
   --muted: #576881;
   display: flex;
@@ -20,6 +25,11 @@ body {
     sans-serif;
 }
 .night {
+  --sidebar: var(--darkNavy);
+  --on-sidebar: #e4ecfa;
+  --selected: #233f60;
+  --on-action: #132642;
+  --check: var(--blue);
   --bg: #08182c;
   --card: #142c45;
   --fg: white;
@@ -38,7 +48,7 @@ body {
 .wl a {
   font: inherit;
   color: inherit;
-  accent-color: var(--blue);
+  accent-color: var(--check);
 }
 .wl button,
 .wl a,
@@ -72,8 +82,8 @@ body {
 }
 .wl aside {
   width: 246px;
-  background: var(--navy);
-  color: #e4ecfa;
+  background: var(--sidebar);
+  color: var(--on-sidebar);
   padding: 26px 16px;
   flex: none;
 }
@@ -112,7 +122,7 @@ body {
   margin-left: auto;
 }
 .wl .active {
-  background: #233f60;
+  background: var(--selected);
   box-shadow: inset 3px 0 var(--amber);
   color: white;
 }
@@ -201,7 +211,7 @@ body {
 }
 .wl .primary {
   background: var(--amber);
-  color: #132642;
+  color: var(--on-action);
   font-weight: 500;
   min-height: var(--control);
 }

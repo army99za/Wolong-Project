@@ -15,6 +15,14 @@ try {
   await p.goto(base);
   await p.screenshot({ path: ".tools/home.png" });
   const btn = (name) => p.getByRole("button", { name, exact: true });
+  const background = (selector) =>
+    p.locator(selector).evaluate((el) => getComputedStyle(el).backgroundColor);
+  assert.equal(await background("aside"), "rgb(17, 24, 39)");
+  assert.equal(await background(".primary:visible"), "rgb(255, 182, 29)");
+  assert.equal(await background(".wl"), "rgb(255, 255, 255)");
+  await btn("Theme").click();
+  assert.equal(await background("aside"), "rgb(15, 39, 71)");
+  await btn("Theme").click();
   await btn("EN").click();
   const search = p.getByRole("searchbox");
   await search.fill("E02");
