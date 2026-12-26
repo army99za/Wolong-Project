@@ -159,7 +159,15 @@ export function Library({
             </svg>
             WOLONG
           </div>
-          <small>TEAM LIBRARY　/　0.2</small>
+          <small>TEAM LIBRARY　/　0.3</small>
+          <a
+            className="launch"
+            href={
+              location.port === "4181" ? "/erp" : "http://127.0.0.1:4181/erp"
+            }
+          >
+            ERP Demo <ArrowUpRight />
+          </a>
           {navigation.map((i) => {
             const p = pages[i];
             const Icon = icons[i];

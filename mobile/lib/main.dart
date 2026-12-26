@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'shift_editor.dart';
+import 'demo_pay.dart';
 
 late final Map tokens;
 late final List rows;
@@ -18,7 +19,8 @@ Future<void> main() async {
         'Employee picker',
         'Leave approval',
         'Colors',
-        'Shift editor'
+        'Shift editor',
+        'HR API'
       ])
         WidgetbookUseCase(
             name: name,
@@ -152,7 +154,10 @@ class _GalleryState extends State<Gallery> {
                           Text(widget.name,
                               style: const TextStyle(fontSize: 24)),
                           const Text('DEMO · 10 Aug 2026'),
-                          if (widget.name == 'Shift editor')
+                          if (widget.name == 'HR API')
+                            DemoPay(
+                                key: ValueKey(revision), en: en, locked: locked)
+                          else if (widget.name == 'Shift editor')
                             ShiftEditor(
                                 key: ValueKey(revision),
                                 english: en,

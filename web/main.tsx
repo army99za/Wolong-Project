@@ -1,4 +1,11 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { Library } from "./Library";
-createRoot(document.getElementById("root")!).render(<Library />);
+import { ERP } from "./ERP";
+createRoot(document.getElementById("root")!).render(
+  location.pathname === "/erp" || location.pathname === "/erp/" ? (
+    <ERP />
+  ) : (
+    <Library />
+  ),
+);

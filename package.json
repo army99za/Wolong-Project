@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start":"node scripts/serve.cjs",
+    "test":"node --test api/mock.test.cjs",
     "dev": "vite",
     "storybook": "storybook dev -p 6006",
     "build": "tsc --noEmit && vite build && storybook build -o dist/storybook",

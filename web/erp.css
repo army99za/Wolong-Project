@@ -1,0 +1,207 @@
+.wl .launch {
+  color: var(--amber);
+  border: 1px solid #ffffff42;
+  margin: 14px 0;
+}
+.erp .login {
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(90vw, 880px);
+  box-shadow: 0 20px 80px #0001;
+}
+.erp .cover {
+  background:
+    linear-gradient(
+      135deg,
+      transparent 70%,
+      #ffffff09 70% 76%,
+      transparent 76% 80%,
+      #ffb61d 80% 86%,
+      transparent 86%
+    ),
+    var(--sidebar);
+  color: white;
+}
+.erp .cover b {
+  color: var(--amber);
+  letter-spacing: 0.14em;
+}
+.erp .cover h1 {
+  margin: 80px 0 8px;
+}
+.erp .cover p {
+  color: #fff;
+}
+.erp .login > *,
+.erp .login .panel {
+  padding: clamp(24px, 4vw, 54px);
+}
+.erp .login .primary {
+  width: 100%;
+  margin-top: 20px;
+}
+.erp article {
+  padding: 36px 4%;
+  max-width: 1440px;
+}
+.erp .bar h1 {
+  margin: 12px 0;
+}
+.erp .brand svg {
+  color: var(--amber);
+}
+.erp [role="status"]:not(:empty) {
+  margin-bottom: 12px;
+}
+.erp .panel + .panel {
+  margin-top: 18px;
+}
+.erp .panel,
+.erp .kpis button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.erp .panel form,
+.erp .panel > .bar,
+.erp dialog .bar,
+.erp .panel > .secondary,
+.erp .panel > section .bar {
+  margin: 18px 0;
+}
+.erp .panel form label {
+  align-items: stretch;
+}
+.erp .panel form {
+  align-items: end;
+}
+.erp .panel form select {
+  width: 100%;
+}
+.erp .panel form label:has(input[type="checkbox"]) {
+  flex-direction: row;
+}
+.erp .field {
+  min-width: 0;
+}
+.erp .kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.erp .kpis button {
+  padding: 20px;
+  display: grid;
+  text-align: left;
+  justify-content: stretch;
+  grid-template-columns: 1fr auto;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+}
+.erp .kpis button span {
+  color: var(--muted);
+  grid-column: 1/-1;
+}
+.erp .kpis strong {
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 500;
+}
+.wl .inline,
+.wl summary,
+.wl .fact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wl summary {
+  cursor: pointer;
+}
+.wl .dense td,
+.wl .dense td button {
+  padding: 3px 8px;
+  min-height: 26px;
+}
+.wl .fact {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  flex-wrap: wrap;
+}
+.wl .split {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr);
+  gap: 18px;
+}
+.wl .org ul {
+  padding: 0;
+  list-style: none;
+}
+.wl .org li ul {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.wl .org button {
+  padding: 7px;
+}
+.wl .org [aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--amber);
+  background: #81818115;
+}
+.wl .steps svg {
+  vertical-align: middle;
+}
+.erp dialog {
+  width: min(540px, 90vw);
+}
+.erp .error {
+  margin-bottom: 16px;
+}
+.erp .panel > button.primary {
+  margin-top: 16px;
+}
+@media (max-width: 850px) {
+  .erp .kpis,
+  .wl .split,
+  .erp .login {
+    grid-template-columns: 1fr;
+  }
+  .erp .cover h1 {
+    margin: 12px 0;
+  }
+  .erp .cover p {
+    display: none;
+  }
+  .erp .kpis {
+    gap: 8px;
+  }
+  .erp .kpis button {
+    padding: 12px;
+  }
+  .erp header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 70px;
+    padding: 4px;
+  }
+  .erp header select {
+    font-size: 13px;
+    padding: 2px;
+  }
+  .erp article {
+    padding-top: 20px;
+  }
+  .erp .panel {
+    padding: 12px;
+  }
+  .erp .bar h1 {
+    font-size: 24px;
+  }
+  .erp .kpis strong {
+    font-size: 20px;
+  }
+  .erp .bar .field {
+    width: 100%;
+  }
+}
